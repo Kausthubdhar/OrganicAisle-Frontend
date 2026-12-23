@@ -1,0 +1,72 @@
+:root {
+  /* Pigments, named after what they come from. */
+  --mango: #ffbf2b;
+  --leaf: #1f4d2b;
+  --brinjal: #44204f;
+  --tomato: #d93a24;
+  --rice: #f3f6ee;
+  --steel: #d9e0da;
+  --ink: #12241a;
+  --ink-soft: #4c5f52;
+  --line: #cdd6cb;
+  --white: #fff;
+
+  --radius: 12px;
+  --gutter: clamp(18px, 3.4vw, 56px);
+  --header: 72px;
+  --out: cubic-bezier(.2, .8, .2, 1);
+  --condensed: 75%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { background: var(--rice); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 24px); }
+body { font-size: 1.0625rem; line-height: 1.5; font-weight: 450; -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+
+h1, h2, h3 { font-stretch: var(--condensed); font-weight: 800; line-height: .9; letter-spacing: -.012em; text-wrap: balance; white-space: pre-line; }
+p { text-wrap: pretty; }
+/* Telugu stacks vowel signs above and below the line, so it needs more room. */
+:lang(te) h1, :lang(te) h2, :lang(te) h3 { line-height: 1.16; letter-spacing: 0; }
+
+a { color: inherit; text-decoration: none; }
+ul, ol, dl { padding: 0; list-style: none; }
+dd { margin: 0; }
+img, canvas { display: block; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--leaf); color: var(--mango); }
+
+.wrap { padding-inline: var(--gutter); max-width: 1680px; margin-inline: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 10px 16px; background: var(--ink); color: var(--white); border-radius: var(--radius); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 6px 24px;
+  background: var(--ink); color: var(--white); border-radius: var(--radius); font-weight: 650; line-height: 1.15; text-align: center;
+  transition: background-color .2s, color .2s, transform .2s var(--out);
+}
+.button:hover { background: var(--leaf); }
+.button:active { transform: scale(.98); }
+.button:disabled { opacity: .5; }
+.button.quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.button.quiet:hover { background: var(--ink); color: var(--white); }
+.textlink { font-weight: 650; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.textlink:hover { text-decoration-thickness: 3px; }
+
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 650; }
+.field input {
+  width: 100%; min-height: 54px; padding: 8px 16px; background: var(--white); border: 1.5px solid var(--line); border-radius: var(--radius); font-size: 1.125rem;
+}
+.field input:focus { outline: 3px solid var(--leaf); outline-offset: 0; border-color: var(--leaf); }
+.error { color: #ab2412; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

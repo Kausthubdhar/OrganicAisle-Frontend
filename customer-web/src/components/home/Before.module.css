@@ -1,0 +1,7 @@
+.before { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px 64px; padding-top: clamp(96px, 11vw, 180px); }
+.before h2 { font-size: clamp(2.2rem, 3.4vw, 3.6rem); }
+.before dl > div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px 32px; padding-block: 22px; border-top: 1.5px solid var(--line); font-size: clamp(1.1rem, 1.4vw, 1.35rem); line-height: 1.38; }
+.before dl > div:last-child { border-bottom: 1.5px solid var(--line); }
+.before dt { font-weight: 700; }
+@media (max-width: 860px) { .before { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .before dl > div { grid-template-columns: 1fr; } }

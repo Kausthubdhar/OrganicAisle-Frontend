@@ -1,0 +1,11 @@
+.add, .stepper { height: 44px; border-radius: 10px; background: var(--mango); color: var(--ink); font-weight: 700; }
+.add { padding: 3px 20px 0; transition: background-color .2s, color .2s; }
+.add:hover { background: var(--ink); color: var(--mango); }
+.stepper { display: inline-grid; grid-template-columns: 44px minmax(24px, auto) 44px; align-items: center; text-align: center; }
+.stepper button { height: 100%; font-size: 1.35rem; line-height: 1; border-radius: 10px; }
+.stepper button:hover:not(:disabled) { background: rgb(18 36 26 / .12); }
+.stepper button:disabled { opacity: .35; }
+.stepper output { padding-top: 3px; font-variant-numeric: tabular-nums; }
+.add[data-large], .stepper[data-large] { height: 58px; font-size: 1.15rem; border-radius: var(--radius); }
+.add[data-large] { padding-inline: 34px; }
+.stepper[data-large] { grid-template-columns: 58px 44px 58px; }

@@ -1,0 +1,13 @@
+.card { position: relative; }
+.photo { position: relative; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: var(--steel); }
+.photo img { transition: transform .7s var(--out); }
+.card:hover .photo img { transform: scale(1.05); }
+.action { position: absolute; right: 8px; bottom: 8px; z-index: 2; }
+.card h3 { margin-top: 14px; font-size: 1.32rem; font-weight: 700; font-stretch: 88%; line-height: 1.12; letter-spacing: 0; }
+/* The whole card opens the product; the quantity control sits above it. */
+.card h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
+.card h3 a:focus-visible { outline: 0; }
+.card h3 a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 3px; }
+.card p { margin-top: 3px; color: var(--ink-soft); }
+.card p strong { color: var(--ink); font-weight: 700; }
+.card p span { margin-left: 10px; color: #ab2412; font-weight: 600; }

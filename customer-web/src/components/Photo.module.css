@@ -1,0 +1,4 @@
+.photo { object-fit: cover; }
+.plate { position: absolute; inset: 0; display: grid; align-items: end; padding: 9% 9% 26%; color: var(--white); container-type: inline-size; }
+.plate b { font-size: 19cqi; font-stretch: 75%; font-weight: 800; line-height: .92; overflow-wrap: anywhere; }
+.plate b[data-long] { font-size: 14cqi; }

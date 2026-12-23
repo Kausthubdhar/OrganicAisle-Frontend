@@ -1,0 +1,10 @@
+.form { width: min(100%, 440px); }
+.form label { display: block; margin-bottom: 8px; font-weight: 650; }
+.row { display: flex; background: var(--white); color: var(--ink); border-radius: var(--radius); padding: 6px; box-shadow: 0 1px 0 rgb(18 36 26 / .18); }
+.row:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.row input { flex: 1; min-width: 0; height: 52px; padding: 4px 14px 0; border: 0; outline: 0; background: none; font-size: 1.3rem; font-weight: 600; letter-spacing: .03em; }
+.row input::placeholder { font-weight: 450; font-size: 1.1rem; letter-spacing: 0; color: #64746a; }
+.row button { min-width: 104px; padding: 4px 20px 0; border-radius: 8px; background: var(--ink); color: var(--white); font-weight: 650; transition: background-color .2s; }
+.row button:hover { background: var(--leaf); }
+.result { min-height: 3.2em; padding-top: 10px; }
+.result p { display: flex; flex-wrap: wrap; gap: 2px 12px; }

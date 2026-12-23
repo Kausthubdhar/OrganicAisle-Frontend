@@ -1,0 +1,5 @@
+.form { display: grid; gap: 14px; justify-items: start; max-width: 420px; }
+.form > :first-child { width: 100%; }
+.form p:not(:global(.error)) { color: var(--ink-soft); }
+.form p button { margin-left: 8px; color: var(--ink); }
+.dev { padding: 8px 14px 5px; border-radius: 8px; background: var(--steel); }
