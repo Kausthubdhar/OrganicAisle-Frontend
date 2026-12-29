@@ -7,7 +7,8 @@ import { useT } from '@/lib/i18n';
 import styles from './Footer.module.css';
 import { PinCheck } from './PinCheck';
 
-const vendorPortal = process.env.NEXT_PUBLIC_VENDOR_PORTAL_URL ?? 'http://localhost:3002/apply';
+// Sellers get a link only once the vendor portal has a public address.
+const vendorPortal = process.env.NEXT_PUBLIC_VENDOR_PORTAL_URL;
 
 export function Footer() {
   const t = useT();
@@ -19,7 +20,7 @@ export function Footer() {
         <nav className={styles.links} aria-label="Footer">
           <Link href="/shop">{t('Shop')}</Link>
           <Link href="/orders">{t('Orders')}</Link>
-          <a href={vendorPortal}>{t('Sell on Organica AIsle')}</a>
+          {vendorPortal ? <a href={vendorPortal}>{t('Sell on Organica AIsle')}</a> : null}
         </nav>
         <Image className={styles.sign} src="/brand/logo-tagline-on-dark.svg" alt="Organica AIsle, Smart Living Experience" width={1225} height={228} />
       </div>

@@ -37,3 +37,8 @@
   .inner > footer { border-top-width: 1.5px; }
   .bar { height: 8px; }
 }
+/* A phone held sideways has no room for a fixed total: let it scroll with the products. */
+@media (max-height: 500px) {
+  .inner > header { padding-block: 12px 38px; }
+  .inner > footer { position: static; }
+}
