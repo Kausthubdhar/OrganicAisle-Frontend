@@ -50,4 +50,4 @@ export async function callApi(path: string, init: { method?: string; body?: stri
   }
 }
 
-export const unreachable = () => reply(503, { message: 'Organica can’t be reached right now. Please try again in a moment.' });
+export const unreachable = () => reply(503, { message: 'Organica AIsle can’t be reached right now. Please try again in a moment.' });

@@ -1,11 +1,11 @@
 .view { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 88px); padding-top: 12px; }
-.photo { position: relative; height: calc(100svh - var(--header) - 40px); min-height: 460px; max-height: 980px; border-radius: var(--radius); overflow: hidden; }
+.photo { position: relative; height: calc(100svh - var(--header) - 40px); min-height: 460px; max-height: 980px; border-radius: 24px; overflow: hidden; }
 .photo img { animation: settle 1.2s var(--out); }
 @keyframes settle { from { transform: scale(1.08); } }
 .copy { align-self: center; padding-block: 24px; }
-.copy h1 { margin-top: 16px; font-size: clamp(3.2rem, 6.4vw, 7.2rem); line-height: .86; overflow-wrap: break-word; }
+.copy h1 { margin-top: 16px; font-size: clamp(2.5rem, 4.6vw, 5.4rem); line-height: .94; overflow-wrap: break-word; }
 .price { margin-top: 24px; font-size: 1.5rem; }
-.price strong { font-size: 2.6rem; font-stretch: 75%; font-weight: 800; }
+.price strong { font-size: 2.5rem; font-weight: 800; letter-spacing: -.02em; }
 .buy { display: flex; align-items: center; gap: 18px; margin-block: 24px 20px; }
 .buy span { color: #ab2412; font-weight: 600; }
 .copy > p { max-width: 30em; }
@@ -13,12 +13,12 @@
 .copy dl div { padding-block: 16px; border-top: 1.5px solid var(--line); }
 .copy dt { font-weight: 700; }
 .more { padding-top: clamp(72px, 9vw, 140px); }
-.more h2 { font-size: clamp(2.2rem, 3.6vw, 3.8rem); margin-bottom: 24px; }
-.more > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px clamp(12px, 1.6vw, 24px); }
+.more h2 { font-size: clamp(1.9rem, 3.2vw, 3.4rem); margin-bottom: 24px; }
+.more > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 0; margin-inline: calc(clamp(5px, .8vw, 12px) * -1); }
 .missing { min-height: 70svh; display: grid; gap: 28px; align-content: center; justify-items: start; }
-.missing h1 { font-size: clamp(2.6rem, 6vw, 6rem); }
+.missing h1 { font-size: clamp(2.2rem, 5vw, 5rem); }
 @media (max-width: 860px) {
-  .view { grid-template-columns: 1fr; gap: 8px; }
+  .view { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .photo { height: auto; min-height: 0; aspect-ratio: 1; }
   .more > div { grid-template-columns: 1fr 1fr; }
 }

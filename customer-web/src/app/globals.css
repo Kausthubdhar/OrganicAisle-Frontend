@@ -1,32 +1,37 @@
 :root {
-  /* Pigments, named after what they come from. */
-  --mango: #ffbf2b;
-  --leaf: #1f4d2b;
-  --brinjal: #44204f;
-  --tomato: #d93a24;
-  --rice: #f3f6ee;
-  --steel: #d9e0da;
-  --ink: #12241a;
-  --ink-soft: #4c5f52;
-  --line: #cdd6cb;
+  /* The logo's own colours. The deep ones carry small white text. */
+  --ink: #1d3a2a;
+  --red: #e2402f;
+  --red-deep: #c93222;
+  --leaf: #2f8f3c;
+  --leaf-deep: #237536;
+  --carrot: #f47a20;
+  --rind: #d3ebae;
+  --peach: #ffe3b8;
+  --yellow: #ffc845;
   --white: #fff;
+  --mist: #f2f7ea;
+  --ink-soft: #4d6456;
+  --line: #d5e0ca;
 
-  --radius: 12px;
+  --radius: 14px;
   --gutter: clamp(18px, 3.4vw, 56px);
-  --header: 72px;
+  --header: 80px;
+  --tabs: 0px; /* height of the phone's bottom bar */
   --out: cubic-bezier(.2, .8, .2, 1);
-  --condensed: 75%;
+  --wide: 112%;
 }
+@media (max-width: 760px) { :root { --header: 64px; --tabs: calc(68px + env(safe-area-inset-bottom)); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 
-html { background: var(--rice); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 24px); }
+html { background: var(--white); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-padding: calc(var(--header) + 24px) 0 calc(var(--tabs) + 16px); }
 body { font-size: 1.0625rem; line-height: 1.5; font-weight: 450; -webkit-font-smoothing: antialiased; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
-h1, h2, h3 { font-stretch: var(--condensed); font-weight: 800; line-height: .9; letter-spacing: -.012em; text-wrap: balance; white-space: pre-line; }
+h1, h2, h3 { font-stretch: var(--wide); font-weight: 800; line-height: .94; letter-spacing: -.035em; text-wrap: balance; white-space: pre-line; }
 p { text-wrap: pretty; }
 /* Telugu stacks vowel signs above and below the line, so it needs more room. */
 :lang(te) h1, :lang(te) h2, :lang(te) h3 { line-height: 1.16; letter-spacing: 0; }
@@ -39,7 +44,7 @@ button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--leaf); color: var(--mango); }
+::selection { background: var(--yellow); color: var(--ink); }
 
 .wrap { padding-inline: var(--gutter); max-width: 1680px; margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -47,11 +52,11 @@ button:disabled { cursor: default; }
 .skip:focus { transform: none; }
 
 .button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 6px 24px;
-  background: var(--ink); color: var(--white); border-radius: var(--radius); font-weight: 650; line-height: 1.15; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 8px 26px 6px;
+  background: var(--ink); color: var(--white); border-radius: 27px; font-weight: 700; line-height: 1.15; text-align: center;
   transition: background-color .2s, color .2s, transform .2s var(--out);
 }
-.button:hover { background: var(--leaf); }
+.button:hover { background: var(--leaf-deep); }
 .button:active { transform: scale(.98); }
 .button:disabled { opacity: .5; }
 .button.quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
@@ -66,6 +71,9 @@ button:disabled { cursor: default; }
 }
 .field input:focus { outline: 3px solid var(--leaf); outline-offset: 0; border-color: var(--leaf); }
 .error { color: #ab2412; font-weight: 600; }
+
+/* A product photo on its way to the basket. */
+.flyer { position: fixed; z-index: 60; overflow: hidden; border-radius: var(--radius); pointer-events: none; will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

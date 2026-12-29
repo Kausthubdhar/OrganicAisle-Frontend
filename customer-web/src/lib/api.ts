@@ -15,7 +15,7 @@ async function call<T>(path: string, method = 'GET', body?: unknown): Promise<T>
       ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
     });
   } catch {
-    throw new ApiError('Organica can’t be reached right now. Please try again in a moment.', 0);
+    throw new ApiError('Organica AIsle can’t be reached right now. Please try again in a moment.', 0);
   }
   const payload = await response.json().catch(() => ({})) as T;
   if (!response.ok) {

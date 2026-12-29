@@ -28,7 +28,7 @@ export function ProductView({ id }: { id: string }) {
   const others = products.filter((item) => item.category === product.category && item.id !== id).slice(0, 4);
   return (
     <div className="wrap">
-      <div className={styles.view}>
+      <div className={styles.view} data-shelf>
         <div className={styles.photo}><Photo product={product} sizes="(max-width: 860px) 100vw, 56vw" eager /></div>
         <div className={styles.copy}>
           <Link className="textlink" href={`/shop?category=${encodeURIComponent(product.category)}`}>{t(product.category)}</Link>

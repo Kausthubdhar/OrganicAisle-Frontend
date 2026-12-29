@@ -1,13 +1,15 @@
+import { Aisles } from '@/components/home/Aisles';
+import { AisleStage } from '@/components/home/AisleStage';
 import { Before } from '@/components/home/Before';
-import { ScaleStage } from '@/components/home/ScaleStage';
-import { ShelfIndex } from '@/components/home/ShelfIndex';
+import { Name } from '@/components/home/Name';
 import { Varieties } from '@/components/home/Varieties';
 
 export default function Home() {
   return (
     <>
-      <ScaleStage />
-      <ShelfIndex />
+      <AisleStage />
+      <Name />
+      <Aisles />
       <Varieties />
       <Before />
     </>

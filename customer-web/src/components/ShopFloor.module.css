@@ -1,25 +1,39 @@
 .shop { min-height: 100svh; }
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; padding-block: clamp(20px, 4vw, 56px) 24px; }
-.top h1 { font-size: clamp(3.8rem, 10vw, 9.5rem); line-height: .82; }
-:lang(te) .top h1 { font-size: clamp(2.8rem, 7vw, 6.5rem); line-height: 1.15; }
+.top h1 { font-size: clamp(2.9rem, 7.4vw, 8rem); line-height: .9; }
+:lang(te) .top h1 { font-size: clamp(2.4rem, 5.6vw, 5.6rem); line-height: 1.15; }
 .top button { margin-left: 8px; }
-.notice { padding: 14px 18px 11px; margin-bottom: 12px; border-radius: var(--radius); background: var(--brinjal); color: var(--white); }
+.notice { padding: 14px 18px 11px; margin-bottom: 12px; border-radius: var(--radius); background: var(--yellow); font-weight: 600; }
 
-.bar { position: sticky; top: var(--header); z-index: 20; display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding-block: 12px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); background: var(--rice); }
+.bar { position: sticky; top: var(--header); z-index: 20; display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding-block: 12px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); background: var(--white); }
 .categories { grid-area: 1 / 2; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.categories button { flex: none; min-height: 46px; padding: 3px 15px 0; border-radius: 10px; font-weight: 600; transition: background-color .2s; }
-.categories button:hover { background: var(--steel); }
+.categories button { flex: none; min-height: 46px; padding: 3px 18px 0; border-radius: 23px; font-weight: 600; transition: background-color .2s; }
+.categories button:hover { background: var(--rind); }
 .categories button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
-.search input, .sort select { width: 100%; height: 48px; padding: 3px 16px 0; border: 1.5px solid var(--line); border-radius: 10px; background: var(--white); }
+.search input, .sort select { width: 100%; height: 48px; padding: 3px 16px 0; border: 1.5px solid var(--line); border-radius: 23px; background: var(--white); }
 .search input::placeholder { color: #64746a; }
 .search input:focus, .sort select:focus { outline: 3px solid var(--leaf); outline-offset: 0; }
 
-.aisle { padding-top: 28px; }
-.aisle + .aisle { padding-top: clamp(56px, 6vw, 96px); }
-.aisle h2 { font-size: clamp(2.2rem, 3.6vw, 3.8rem); margin-bottom: 22px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(158px, 21vw, 290px), 1fr)); gap: clamp(28px, 3vw, 44px) clamp(12px, 1.6vw, 24px); }
+.aisle { padding-top: 20px; overflow-x: clip; }
+.aisle + .aisle { padding-top: clamp(64px, 6vw, 104px); }
+/* A sign on two cords, hung over the start of each aisle. */
+.aisle h2 { padding-top: 34px; margin-bottom: 30px; font-size: clamp(1.7rem, 3.2vw, 3.3rem); }
+.aisle h2 span { position: relative; display: inline-block; padding: .42em .7em .34em; border-radius: 14px; background: var(--leaf-deep); color: var(--white); transform-origin: 50% -34px; }
+.aisle h2 span::before { content: ''; position: absolute; inset: -34px 1em 100%; border-inline: 3px solid var(--ink); }
+.aisle:nth-of-type(4n + 2) h2 span { background: var(--red-deep); }
+.aisle:nth-of-type(4n + 3) h2 span { background: var(--yellow); color: var(--ink); }
+.aisle:nth-of-type(4n + 4) h2 span { background: var(--carrot); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .aisle h2 span { animation: swing linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+  }
+}
+@keyframes swing { 0% { transform: rotate(5deg); } 25% { transform: rotate(-3.500deg); } 50% { transform: rotate(2deg); } 75% { transform: rotate(-1deg); } 100% { transform: none; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(154px, 21vw, 290px), 1fr)); gap: clamp(30px, 3vw, 48px) 0; margin-inline: calc(clamp(5px, .8vw, 12px) * -1); }
+/* The shelf carries on past the last product in a row that isn't full. */
+.grid > :last-child > p:first-of-type { box-shadow: 100vw 0 0 var(--ink), 50vw 0 0 var(--ink), 25vw 0 0 var(--ink), 12vw 0 0 var(--ink); }
 .empty { display: grid; gap: 24px; justify-items: start; padding-block: 72px; }
-.empty h2 { font-size: clamp(2.2rem, 4vw, 4rem); }
+.empty h2 { font-size: clamp(2rem, 3.6vw, 3.6rem); }
 
 @media (max-width: 1000px) {
   .bar { grid-template-columns: minmax(0, 1fr) auto; }

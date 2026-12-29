@@ -1,6 +1,6 @@
-# Organica customer website
+# Organica AIsle customer website
 
-The public website: a 3D opening scene, the shop, product pages, basket, checkout and order tracking, in English and Telugu.
+The public website: a 3D walk down a market aisle, the shop, product pages, basket, checkout and order tracking, in English and Telugu.
 
 ## Run it
 
@@ -15,7 +15,10 @@ Start the backend as described in the [main README](../README.md) to order. With
 
 ## How it fits together
 
-- `src/components/home/scale-scene.ts` is the three.js scene (scale, pan physics, floating produce, crate). `produce.ts` models each vegetable in code, so there are no 3D files to load. `ScaleStage.tsx` connects it to scrolling, the tray and the basket.
+- `src/components/home/aisle-scene.ts` is the three.js scene: the shelves, the basket and its physics, and the front door the walk ends at. `produce.ts` models each vegetable in code, so there are no 3D files to load. `AisleStage.tsx` connects it to scrolling, the tray and the real basket.
+- The scene lowers its own resolution on devices that can't keep up, and draws nothing while nothing moves.
+- `src/lib/fly.ts` tosses a product's photo into the basket from any page. The basket is in the header on computers and in the bottom bar (`TabBar.tsx`) on phones.
+- `public/brand` holds the logo files. The `name-*.svg` files are the same logo cut into letters, watermelon and carrot so the pieces can move. Colours and sizes are at the top of `src/app/globals.css`.
 - `src/app/api/organica/[...path]` relays an allow-list of customer endpoints to the backend. The session token is kept in an http-only cookie and never reaches page scripts.
 - `src/lib/shop.tsx` holds the catalogue, basket, delivery area and signed-in customer.
 - `src/lib/telugu-app.ts` is copied from the mobile app; `src/lib/telugu-web.ts` is website-only wording that still needs a native speaker's review.
@@ -30,3 +33,7 @@ corepack pnpm typecheck
 corepack pnpm lint
 corepack pnpm build
 ```
+
+## Branches
+
+New work goes on `development`. Merge it into `testing` to try it out, and merge `testing` into `main` once everything passes.

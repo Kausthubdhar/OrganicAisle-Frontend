@@ -1,11 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useT } from '@/lib/i18n';
 import styles from './Footer.module.css';
 import { PinCheck } from './PinCheck';
-import { Wordmark } from './Wordmark';
 
 const vendorPortal = process.env.NEXT_PUBLIC_VENDOR_PORTAL_URL ?? 'http://localhost:3002/apply';
 
@@ -19,9 +19,9 @@ export function Footer() {
         <nav className={styles.links} aria-label="Footer">
           <Link href="/shop">{t('Shop')}</Link>
           <Link href="/orders">{t('Orders')}</Link>
-          <a href={vendorPortal}>{t('Sell on Organica')}</a>
+          <a href={vendorPortal}>{t('Sell on Organica AIsle')}</a>
         </nav>
-        <div className={styles.sign}><Wordmark /></div>
+        <Image className={styles.sign} src="/brand/logo-tagline-on-dark.svg" alt="Organica AIsle, Smart Living Experience" width={1225} height={228} />
       </div>
     </footer>
   );

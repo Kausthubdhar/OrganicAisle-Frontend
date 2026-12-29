@@ -1,0 +1,9 @@
+/* The fruit spins in on full-width layers, which must not widen the page. */
+.name { padding-top: clamp(88px, 12vw, 200px); overflow-x: clip; }
+.logo { position: relative; aspect-ratio: 1225 / 228; }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.name dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 5vw, 96px); margin-top: clamp(44px, 6vw, 100px); }
+.name dt { font-size: clamp(1.7rem, 2.6vw, 2.8rem); font-stretch: var(--wide); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.name dt span:first-child { color: var(--red); } .name dt span:last-child { color: #d9610c; }
+.name dd { margin-top: 10px; max-width: 24em; font-size: clamp(1.08rem, 1.3vw, 1.3rem); line-height: 1.4; }
+@media (max-width: 760px) { .name dl { grid-template-columns: 1fr; gap: 22px; } .name dd { margin-top: 6px; } }

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-export type ProduceKind = 'tomato' | 'brinjal' | 'mango' | 'onion' | 'carrot' | 'chilli' | 'capsicum';
+export type ProduceKind = 'tomato' | 'brinjal' | 'mango' | 'onion' | 'carrot' | 'chilli' | 'capsicum' | 'melon';
 type Ball = [x: number, y: number, z: number, radius: number];
 export type ProduceModel = { geometry: THREE.BufferGeometry; material: THREE.Material; balls: Ball[]; long: boolean };
 
@@ -19,8 +19,13 @@ type Skin = {
   up?: number;
 };
 
+/** 1 is close-up quality. The shelves hold hundreds of pieces, so they use a much coarser cut. */
+let detail = 1;
+const cut = (segments: number, least: number) => Math.max(least, Math.round(segments * detail));
+
 /** Builds a closed, vertex-coloured skin by sweeping a profile around the y axis. */
-function skin({ radius, height, color, bend, around = 48, up = 36 }: Skin) {
+function skin({ radius, height, color, bend, around: aroundFull = 48, up: upFull = 36 }: Skin) {
+  const around = cut(aroundFull, 4), up = cut(upFull, 4);
   const position: number[] = [], colors: number[] = [], index: number[] = [];
   const point = new THREE.Vector3();
   for (let i = 0; i <= up; i++) for (let j = 0; j <= around; j++) {
@@ -178,11 +183,26 @@ const builders: Record<ProduceKind, () => ProduceModel> = {
     ]),
     material: glossy(0.16, 1), balls: [[0, 0, 0, 0.41], [0.03, 0.42, 0, 0.09]], long: false,
   }),
+  melon: () => ({
+    geometry: mergeGeometries([
+      skin({
+        around: 72,
+        radius: (v) => Math.sin(Math.PI * v) ** 0.9 * 0.4,
+        height: (v) => -Math.cos(Math.PI * v) * 0.43,
+        color: (v, a) => mix('#2f8f3c', '#12401f', 0.5 + 0.9 * Math.sin(a * 9 + Math.sin(v * 26) * 0.45 + Math.sin(v * 61) * 0.2)),
+      }),
+      stem(0.1, 0.03, 0.4, '#7a7a3a', '#8a7a45'),
+    ]),
+    material: glossy(0.3, 0.6), balls: [[0, 0, 0, 0.415]], long: false,
+  }),
 };
 
-const cache = new Map<ProduceKind, ProduceModel>();
-export function produce(kind: ProduceKind) {
-  const model = cache.get(kind) ?? builders[kind]();
-  cache.set(kind, model);
+const cache = new Map<string, ProduceModel>();
+export function produce(kind: ProduceKind, quality = 1) {
+  const key = `${kind}:${quality}`;
+  detail = quality;
+  const model = cache.get(key) ?? builders[kind]();
+  detail = 1;
+  cache.set(key, model);
   return model;
 }

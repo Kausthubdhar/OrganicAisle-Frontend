@@ -68,7 +68,7 @@ export function ShopFloor() {
         <p className="visually-hidden" role="status">{shown.length} {t('Products')}</p>
         {shown.length ? aisles.map((aisle, a) => (
           <section key={aisle.name} className={styles.aisle}>
-            {aisle.name ? <h2>{t(aisle.name)}</h2> : null}
+            {aisle.name ? <h2><span>{t(aisle.name)}</span></h2> : null}
             <div className={styles.grid}>{aisle.items.map((product, i) => <ProductCard key={product.id} product={product} eager={a === 0 && i < 4} />)}</div>
           </section>
         )) : (

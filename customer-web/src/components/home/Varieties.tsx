@@ -28,11 +28,11 @@ export function Varieties() {
   });
   const group = groups.find((item) => item.name === chosen)!;
 
-  // Dealt in from the right whenever the family changes.
+  // Set down on the shelf again whenever the family changes.
   useGSAP(() => {
     rail.current?.scrollTo({ left: 0 });
     if (calm()) return;
-    gsap.from(`.${styles.card}`, { x: 160, rotate: 4, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: { each: 0.06, amount: 0.4 }, clearProps: 'all', scrollTrigger: { trigger: rail.current, start: 'top 85%' } });
+    gsap.from(`.${styles.photo}`, { yPercent: -45, rotate: (i) => (i % 2 ? 7 : -7), opacity: 0, duration: 0.8, ease: 'bounce.out', stagger: { amount: 0.4 }, clearProps: 'all', scrollTrigger: { trigger: rail.current, start: 'top 85%' } });
   }, { scope: root, dependencies: [chosen], revertOnUpdate: true });
 
   return (
@@ -52,7 +52,7 @@ export function Varieties() {
             <Link href={`/shop/${product.id}`}>
               <span className={styles.photo}><Photo product={product} sizes="(max-width: 700px) 66vw, 26vw" /></span>
               <h3>{varietyName(product.name)}</h3>
-              <p>{rupees(product.price)} / {product.unit}</p>
+              <p><span>{rupees(product.price)} / {product.unit}</span></p>
             </Link>
           </li>
         ))}

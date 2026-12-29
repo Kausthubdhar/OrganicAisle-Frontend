@@ -1,10 +1,10 @@
-.footer { background: var(--mango); overflow: clip; margin-top: clamp(80px, 10vw, 160px); }
-.ask { display: grid; grid-template-columns: 1fr auto; gap: 32px 64px; align-items: end; padding-top: clamp(64px, 9vw, 140px); }
+.footer { background: var(--ink); color: var(--white); margin-top: clamp(88px, 11vw, 180px); padding-bottom: calc(var(--tabs) + clamp(36px, 5vw, 80px)); }
+.ask { display: grid; grid-template-columns: 1fr auto; gap: 32px 64px; align-items: end; padding-top: clamp(64px, 8vw, 130px); }
 .ask form { width: min(440px, 88vw); }
-.ask h2 { font-size: clamp(3.4rem, 8.6vw, 9rem); }
-:lang(te) .ask h2 { font-size: clamp(2.6rem, 6vw, 6rem); }
-.links { display: flex; flex-wrap: wrap; gap: 8px 32px; padding-top: 48px; font-weight: 650; font-size: 1.15rem; }
+.ask h2 { font-size: clamp(2.7rem, 6.8vw, 7.6rem); }
+:lang(te) .ask h2 { font-size: clamp(2.3rem, 5vw, 5.2rem); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 34px; padding-top: 52px; font-weight: 700; font-size: 1.15rem; }
+.links a { padding-block: 8px; }
 .links a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-/* The wordmark runs off the bottom edge, like a crate stencil. */
-.sign { font-size: 27.8vw; margin-top: 24px; margin-bottom: -.1em; color: var(--leaf); display: flex; justify-content: center; pointer-events: none; }
+.sign { display: block; width: 100%; height: auto; margin-top: clamp(36px, 5vw, 84px); }
 @media (max-width: 860px) { .ask { grid-template-columns: 1fr; } }
