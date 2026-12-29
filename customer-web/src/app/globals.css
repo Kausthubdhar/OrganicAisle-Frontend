@@ -21,7 +21,20 @@
   --out: cubic-bezier(.2, .8, .2, 1);
   --wide: 112%;
 }
-@media (max-width: 760px) { :root { --header: 64px; --tabs: calc(68px + env(safe-area-inset-bottom)); } }
+@media (max-width: 760px) {
+  :root { --header: 64px; --tabs: calc(66px + env(safe-area-inset-bottom)); --wide: 104%; }
+  /* The header takes on the colour of the page under it. */
+  html:has([data-bar='peach']) { --bar: var(--peach); }
+  html:has([data-bar='yellow']) { --bar: var(--yellow); }
+  html:has([data-bar='rind']) { --bar: var(--rind); }
+}
+[data-paint] { --paint: var(--peach); --on: var(--ink); }
+[data-paint='yellow'] { --paint: var(--yellow); }
+[data-paint='rind'] { --paint: var(--rind); }
+[data-paint='carrot'] { --paint: var(--carrot); }
+[data-paint='red'] { --paint: var(--red-deep); --on: var(--white); }
+[data-paint='leaf'] { --paint: var(--leaf-deep); --on: var(--white); }
+[data-paint='ink'] { --paint: var(--ink); --on: var(--white); }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
@@ -32,6 +45,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 h1, h2, h3 { font-stretch: var(--wide); font-weight: 800; line-height: .94; letter-spacing: -.035em; text-wrap: balance; white-space: pre-line; }
+@media (max-width: 760px) { h1, h2, h3 { font-weight: 750; letter-spacing: -.032em; line-height: 1.02; } }
 p { text-wrap: pretty; }
 /* Telugu stacks vowel signs above and below the line, so it needs more room. */
 :lang(te) h1, :lang(te) h2, :lang(te) h3 { line-height: 1.16; letter-spacing: 0; }

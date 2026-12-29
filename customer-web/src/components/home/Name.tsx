@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useRef } from 'react';
 import { useT } from '@/lib/i18n';
-import { calm, gsap, useGSAP } from '@/lib/motion';
+import { gsap, quiet, useGSAP } from '@/lib/motion';
 import styles from './Name.module.css';
 
 /** The logo, put together piece by piece: this is where "AI" and "SLE" get explained. */
@@ -12,7 +12,7 @@ export function Name() {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    if (calm()) return;
+    if (quiet()) return;
     const logo = `.${styles.logo}`;
     gsap.timeline({ scrollTrigger: { trigger: logo, start: 'top 72%' } })
       .from(`${logo} [data-part='letters']`, { yPercent: 18, opacity: 0, duration: 0.6, ease: 'power3.out' })

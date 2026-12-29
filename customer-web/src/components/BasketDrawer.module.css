@@ -24,3 +24,16 @@
 .bar i { display: block; height: 100%; background: var(--leaf); transform-origin: left; transition: transform .6s var(--out); }
 .inner dl div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .inner dl .total { margin-top: 4px; font-size: 1.35rem; font-weight: 750; }
+@media (max-width: 760px) {
+  .drawer { inset: auto 0 0; width: 100vw; height: calc(100dvh - 26px); border-radius: 28px 28px 0 0; }
+  @keyframes rise { from { transform: translateY(100%); } }
+  .drawer[open] { animation: rise .4s var(--out); }
+  .inner { padding-inline: var(--gutter); }
+  .inner > header { margin: 0 calc(var(--gutter) * -1) 6px; padding: 24px var(--gutter) 14px; background: var(--white); color: var(--ink); }
+  .inner > header::after { content: none; }
+  .lines { --chip: var(--mist); }
+  .lines li, .inner > footer { border-color: var(--line); }
+  .thumb { border-radius: 18px; }
+  .inner > footer { border-top-width: 1.5px; }
+  .bar { height: 8px; }
+}

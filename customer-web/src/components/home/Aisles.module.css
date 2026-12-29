@@ -29,9 +29,5 @@
 .aisles li:nth-child(9n + 8) { --paint: var(--carrot); --on: var(--ink); }
 .aisles li:nth-child(9n + 9) { --paint: var(--red-deep); }
 
-@media (max-width: 760px) {
-  .aisles ul { grid-template-columns: 1fr 1fr; }
-  .aisles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .aisles li:last-child:nth-child(odd) .pile { padding-inline: 20%; }
-  .more { font-size: .92rem; }
-}
+/* Phones get PhoneHome instead. */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .aisles { display: none; } }

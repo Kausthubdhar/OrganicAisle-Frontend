@@ -17,7 +17,8 @@ Start the backend as described in the [main README](../README.md) to order. With
 
 - `src/components/home/aisle-scene.ts` is the three.js scene: the shelves, the basket and its physics, and the front door the walk ends at. `produce.ts` models each vegetable in code, so there are no 3D files to load. `AisleStage.tsx` connects it to scrolling, the tray and the real basket.
 - The scene lowers its own resolution on devices that can't keep up, and draws nothing while nothing moves.
-- `src/lib/fly.ts` tosses a product's photo into the basket from any page. The basket is in the header on computers and in the bottom bar (`TabBar.tsx`) on phones.
+- `src/lib/fly.ts` tosses a product's photo into the basket from any page. This is for computers and tablets; phones stay still.
+- Phones (760px and narrower, or turned sideways) get their own quiet design and never download the 3D code. `PhoneHome.tsx` is their home page and `TabBar.tsx` the bar under the thumb. `src/lib/aisles.ts` gives each category its colour and its picture in `public/aisles/`; add a line there when you add a category.
 - `public/brand` holds the logo files. The `name-*.svg` files are the same logo cut into letters, watermelon and carrot so the pieces can move. Colours and sizes are at the top of `src/app/globals.css`.
 - `src/app/api/organica/[...path]` relays an allow-list of customer endpoints to the backend. The session token is kept in an http-only cookie and never reaches page scripts.
 - `src/lib/shop.tsx` holds the catalogue, basket, delivery area and signed-in customer.

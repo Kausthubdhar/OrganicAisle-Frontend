@@ -1,4 +1,5 @@
-.add, .stepper { height: 46px; border-radius: 23px; background: var(--yellow); color: var(--ink); font-weight: 750; }
+.add, .stepper { height: 46px; border-radius: 23px; background: var(--chip, var(--yellow)); color: var(--ink); font-weight: 750; }
+.add svg { display: none; }
 .add { padding: 3px 22px 0; transition: background-color .2s, color .2s, transform .2s var(--out); }
 .add:hover { background: var(--ink); color: var(--white); }
 .add:active { transform: scale(.92); }
@@ -11,3 +12,9 @@
 .add[data-large] { padding-inline: 38px; }
 .stepper[data-large] { grid-template-columns: 60px 44px 60px; }
 .stepper[data-large] button { border-radius: 30px; }
+@media (max-width: 760px) {
+  .add:not([data-large]) { width: 46px; padding: 0; display: grid; place-items: center; }
+  .add:not([data-large]) span { display: none; }
+  .add svg { display: block; width: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+}
+@media (hover: none) { .add:hover { background: var(--chip, var(--yellow)); color: var(--ink); } }

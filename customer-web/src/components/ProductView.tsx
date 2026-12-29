@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
+import { aisleOf, barOf } from '@/lib/aisles';
 import { displayName, rupees } from '@/lib/catalogue';
 import { useT } from '@/lib/i18n';
 import { useShop } from '@/lib/shop';
@@ -27,7 +28,7 @@ export function ProductView({ id }: { id: string }) {
 
   const others = products.filter((item) => item.category === product.category && item.id !== id).slice(0, 4);
   return (
-    <div className="wrap">
+    <div className="wrap" data-bar={barOf(aisleOf(product.category).paint)}>
       <div className={styles.view} data-shelf>
         <div className={styles.photo}><Photo product={product} sizes="(max-width: 860px) 100vw, 56vw" eager /></div>
         <div className={styles.copy}>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { photoOf, rupees, sampleProducts, varietyName } from '@/lib/catalogue';
 import { useT } from '@/lib/i18n';
-import { calm, gsap, useGSAP } from '@/lib/motion';
+import { gsap, quiet, useGSAP } from '@/lib/motion';
 import { useShop } from '@/lib/shop';
 import type { Product } from '@/lib/types';
 import { Photo } from '../Photo';
@@ -31,7 +31,7 @@ export function Varieties() {
   // Set down on the shelf again whenever the family changes.
   useGSAP(() => {
     rail.current?.scrollTo({ left: 0 });
-    if (calm()) return;
+    if (quiet()) return;
     gsap.from(`.${styles.photo}`, { yPercent: -45, rotate: (i) => (i % 2 ? 7 : -7), opacity: 0, duration: 0.8, ease: 'bounce.out', stagger: { amount: 0.4 }, clearProps: 'all', scrollTrigger: { trigger: rail.current, start: 'top 85%' } });
   }, { scope: root, dependencies: [chosen], revertOnUpdate: true });
 

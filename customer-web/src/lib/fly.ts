@@ -1,21 +1,20 @@
 'use client';
 
-import { calm, gsap } from './motion';
+import { gsap, quiet } from './motion';
 
-/** Whichever basket is on screen: the header's on a computer, the bottom bar's on a phone. */
-const visibleBasket = () => [...document.querySelectorAll<HTMLElement>('[data-basket]')].find((item) => item.getBoundingClientRect().width > 0);
+const visibleBasket = () => document.querySelector<HTMLElement>('[data-basket]');
 
 /** The basket gives a little when something lands in it. */
 export function landInBasket() {
   const icon = visibleBasket()?.querySelector('svg');
-  if (!icon || calm()) return;
+  if (!icon || quiet()) return;
   gsap.fromTo(icon, { scaleX: 1.24, scaleY: 0.72 }, { scaleX: 1, scaleY: 1, duration: 0.9, ease: 'elastic.out(1.1, .38)', transformOrigin: '50% 100%', overwrite: true });
 }
 
-/** Tosses a copy of the product's photo off the shelf and into the basket. */
+/** Tosses a copy of the product's photo off the shelf and into the header's basket. Phones stay still. */
 export function flyToBasket(from: Element) {
   const photo = from.closest('[data-shelf]')?.querySelector<HTMLElement>('[data-photo]'), basket = visibleBasket();
-  if (!photo || !basket || calm()) return;
+  if (!photo || !basket || quiet()) return;
   const start = photo.getBoundingClientRect(), end = (basket.querySelector('svg') ?? basket).getBoundingClientRect();
   const size = Math.min(start.width, start.height, 170);
 

@@ -103,7 +103,7 @@ export function Checkout() {
   }
 
   return (
-    <div className={`wrap ${styles.checkout}`}>
+    <div className={`wrap ${styles.checkout}`} data-bar="peach">
       <h1>{t('Checkout')}</h1>
       <div className={styles.columns}>
         <div>

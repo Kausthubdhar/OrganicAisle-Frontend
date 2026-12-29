@@ -6,7 +6,8 @@ import { useEffect, useEffectEvent, useRef } from 'react';
 import { MAX_PACKS, photoOf, rupees } from '@/lib/catalogue';
 import { landInBasket } from '@/lib/fly';
 import { useT } from '@/lib/i18n';
-import { calm, gsap, ScrollTrigger, useGSAP } from '@/lib/motion';
+import { calm, gsap, onPhone, ScrollTrigger, useGSAP } from '@/lib/motion';
+import { usePhone } from '@/lib/phone';
 import { useShop } from '@/lib/shop';
 import { PinCheck } from '../PinCheck';
 import type { AisleScene } from './aisle-scene';
@@ -35,6 +36,7 @@ const grounds = ['#ffe3b8', '#d9edb8', '#ffd873', '#ffc9a8'];
 export function AisleStage() {
   const t = useT();
   const { products, cart, add, basket, setBasketOpen } = useShop();
+  const phone = usePhone();
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<AisleScene | null>(null);
@@ -46,6 +48,7 @@ export function AisleStage() {
   useEffect(() => { label(); }, [labels]);
 
   useEffect(() => {
+    if (onPhone()) return; // phones see PhoneHome and never download the 3D code
     const element = canvas.current!, stage = section.current!, still = calm();
     let gone = false, watcher: IntersectionObserver | undefined, sizer: ResizeObserver | undefined;
     const move = (event: PointerEvent) => {
@@ -95,9 +98,10 @@ export function AisleStage() {
       scene.current?.dispose();
       scene.current = null;
     };
-  }, []);
+  }, [phone]);
 
   useGSAP(() => {
+    if (onPhone()) return;
     const root = document.documentElement, stage = section.current!;
     const enter = () => { root.dataset.scene = ''; }, leave = () => { delete root.dataset.scene; };
     const end = calm() ? stage.querySelector('[data-panel]') : stage;
@@ -117,7 +121,7 @@ export function AisleStage() {
     const walk = ScrollTrigger.create({ trigger: stage, start: 'top top', end: 'bottom bottom', onUpdate: (self) => show(self.progress), onRefresh: (self) => show(self.progress) });
     show(walk.progress);
     return leave;
-  }, { scope: section });
+  }, { scope: section, dependencies: [phone], revertOnUpdate: true });
 
   return (
     <section ref={section} className={styles.stage}>

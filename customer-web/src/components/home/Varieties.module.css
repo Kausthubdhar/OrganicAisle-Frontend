@@ -21,3 +21,12 @@
 .card:first-child p { box-shadow: -60px 0 0 var(--ink); }
 .card:last-child p { box-shadow: 100vw 0 0 var(--ink), 40vw 0 0 var(--ink), 12vw 0 0 var(--ink); }
 @media (max-width: 860px) { .head { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .rail { gap: 12px; padding-bottom: 0; scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .card { width: 68vw; max-width: 300px; }
+  .photo { margin: 0; border-radius: 24px; }
+  .card h3 { order: 1; margin: 14px 4px 0; font-size: 1.45rem; }
+  .card p { order: 2; height: auto; margin-top: 4px; padding-inline: 4px; background: none; box-shadow: none !important; color: var(--ink); }
+  .card p span { padding: 0; background: none; font-weight: 550; }
+  .choices button { box-shadow: none; background: rgb(255 255 255 / .55); }
+}

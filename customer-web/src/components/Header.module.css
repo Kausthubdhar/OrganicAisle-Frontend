@@ -15,4 +15,10 @@
 
 @media (max-width: 1000px) { .area { display: none; } }
 /* On phones, getting around moves to the bar under the thumb. */
-@media (max-width: 760px) { .nav, .basket { display: none; } .brand img { width: min(56vw, 230px); } }
+@media (max-width: 760px) {
+  .header, .header[data-home] { margin-bottom: 0; background: var(--bar, var(--white)); }
+  .nav, .basket { display: none; }
+  .brand img { width: min(50vw, 220px); }
+}
+/* A phone turned sideways opens with the still basket too, not the walk. */
+@media (pointer: coarse) and (max-height: 500px) { .header[data-home] { margin-bottom: 0; background: var(--peach); } }

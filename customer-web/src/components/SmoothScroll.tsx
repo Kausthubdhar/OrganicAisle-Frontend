@@ -3,13 +3,13 @@
 import Lenis from 'lenis';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { calm, gsap, scroller, ScrollTrigger } from '@/lib/motion';
+import { gsap, quiet, scroller, ScrollTrigger } from '@/lib/motion';
 
 export function SmoothScroll() {
   const path = usePathname();
 
   useEffect(() => {
-    if (calm()) return;
+    if (quiet()) return;
     const lenis = new Lenis({ lerp: 0.12, anchors: true });
     const tick = (time: number) => lenis.raf(time * 1000);
     scroller.lenis = lenis;

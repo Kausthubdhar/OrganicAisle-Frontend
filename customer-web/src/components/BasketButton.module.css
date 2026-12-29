@@ -6,8 +6,3 @@
 .basket[data-full] .handle { opacity: 0; }
 .count { min-width: 28px; height: 28px; padding-inline: 7px; display: grid; place-items: center; border-radius: 14px; background: var(--ink); color: var(--white); font-size: .95rem; font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums; animation: bump .4s var(--out); }
 @keyframes bump { from { transform: scale(1.5); } }
-@media (max-width: 760px) {
-  .basket { position: relative; flex-direction: column; gap: 0; font-size: .82rem; line-height: 1.2; padding: 0 14px 6px; margin-top: -22px; }
-  .basket svg { width: 54px; height: 51px; }
-  .count { position: absolute; top: 14px; right: 6px; min-width: 24px; height: 24px; font-size: .85rem; box-shadow: 0 0 0 2.5px var(--white); }
-}

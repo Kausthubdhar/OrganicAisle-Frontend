@@ -63,3 +63,6 @@
   .stop[data-index='2'] { background: #ffd873; }
   .stop[data-index='3'] { background: #ffc9a8; }
 }
+
+/* Phones get PhoneHome instead. */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .stage { display: none; } }

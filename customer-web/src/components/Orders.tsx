@@ -41,11 +41,11 @@ export function Orders() {
   }, [customerId, load]);
 
   if (!customer) {
-    return <div className={`wrap ${styles.orders}`}><h1>{t('Orders')}</h1>{customer === null ? <section className={styles.signin}><h2>{t('Sign in to see your orders')}</h2><SignIn /></section> : <p>…</p>}</div>;
+    return <div className={`wrap ${styles.orders}`} data-bar="peach"><h1>{t('Orders')}</h1>{customer === null ? <section className={styles.signin}><h2>{t('Sign in to see your orders')}</h2><SignIn /></section> : <p>…</p>}</div>;
   }
 
   return (
-    <div className={`wrap ${styles.orders}`}>
+    <div className={`wrap ${styles.orders}`} data-bar="peach">
       <h1>{t('Orders')}</h1>
       {placed && orders?.some((order) => order.id === placed && order.status === 'PENDING_VENDOR_ACCEPTANCE') ? <p className={styles.placed} role="status"><strong>{t('Order placed.')}</strong> {t('The store has it now. You’ll see a delivery time here once it accepts.')}</p> : null}
       {error ? <p className="error" role="alert">{t(error)}</p> : null}

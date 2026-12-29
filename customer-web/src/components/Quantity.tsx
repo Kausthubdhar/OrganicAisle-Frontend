@@ -16,7 +16,7 @@ export function Quantity({ product, large }: { product: Product; large?: boolean
   const addOne = (event: React.MouseEvent) => { flyToBasket(event.currentTarget); add(product.id); };
 
   if (!count) {
-    return <button className={styles.add} data-large={large || undefined} onClick={addOne} aria-label={`${t('Add to basket')}: ${name}`}>{t(large ? 'Add to basket' : 'Add')}</button>;
+    return <button className={styles.add} data-large={large || undefined} onClick={addOne} aria-label={`${t('Add to basket')}: ${name}`}><span>{t(large ? 'Add to basket' : 'Add')}</span>{large ? null : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>}</button>;
   }
   return (
     <div className={styles.stepper} data-large={large || undefined} role="group" aria-label={name}>
